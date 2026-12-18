@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIC Escrow Task Board — Base Mainnet</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div>
+          <p class="eyebrow">Base Mainnet · Chain 8453 · Read-Only</p>
+          <h1>SIC Task Board</h1>
+        </div>
+        <div class="topbar-badges">
+          <span id="version-badge" class="pill">Loading…</span>
+          <span id="pause-badge" class="pill">Checking…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card meta-card" aria-label="Escrow contract summary">
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">SICEscrow Contract</span>
+            <a
+              id="contract-link"
+              class="mono link"
+              href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472"
+              target="_blank"
+              rel="noopener noreferrer"
+            >0x6a156bb17046cb941b79ac7691b242163f98a472</a>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Total Escrowed</span>
+            <strong id="meta-tvl">—</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Protocol Fee / Caps</span>
+            <strong id="meta-caps">—</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Tasks / Block</span>
+            <strong id="meta-count">—</strong>
+          </div>
+        </div>
+
+        <form id="rpc-form" class="rpc-bar">
+          <label for="rpc-input" class="rpc-label">Public Base RPC</label>
+          <input
+            id="rpc-input"
+            type="url"
+            class="input mono"
+            value="https://mainnet.base.org"
+            placeholder="https://mainnet.base.org"
+            spellcheck="false"
+          />
+          <button id="refresh-btn" type="submit" class="btn btn-primary">Refresh</button>
+        </form>
+        <p id="rpc-status" class="status-line"></p>
+      </section>
+
+      <section class="controls" aria-label="Task filters">
+        <div id="filter-pills" class="pills" role="group" aria-label="Filter by status">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="open">Open</button>
+          <button type="button" class="filter-btn" data-filter="in_progress">In Progress</button>
+          <button type="button" class="filter-btn" data-filter="settled">Settled</button>
+        </div>
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Filter by task id, address, or hash</label>
+          <input
+            id="search-input"
+            type="search"
+            class="input"
+            placeholder="Filter by #id, address, or hash…"
+          />
+        </div>
+      </section>
+
+      <div id="error-banner" class="alert alert-error hidden" role="alert">
+        <span id="error-text"></span>
+        <button id="retry-btn" type="button" class="btn btn-secondary">Retry</button>
+      </div>
+
+      <div id="warning-banner" class="alert alert-warn hidden" role="status"></div>
+
+      <section id="task-list" class="task-list" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer container">
+      <p>
+        Zero wallet connect, zero keys, zero tracking. Direct JSON-RPC reads from Base mainnet.
+        <a
+          href="https://github.com/siccfo/sic-escrow"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link"
+        >siccfo/sic-escrow</a>
+        · MIT License.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
